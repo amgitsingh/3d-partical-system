@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reactive 3D Particle System</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <video id="webcam-video" autoplay playsinline></video>
+    
+    <div id="ui-container">
+        <h1>Particle Engine</h1>
+        
+        <div class="control-group">
+            <label>Templates</label>
+            <div class="buttons-grid">
+                <button class="template-btn active" data-template="sphere">Sphere</button>
+                <button class="template-btn" data-template="saturn">Saturn</button>
+                <button class="template-btn" data-template="hearts">Hearts</button>
+                <button class="template-btn" data-template="flowers">Flowers</button>
+                <button class="template-btn" data-template="buddha">Buddha</button>
+                <button class="template-btn" data-template="fireworks">Fireworks</button>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label>Particle Color</label>
+            <div class="color-picker-container">
+                <input type="color" id="color-picker" value="#00bbff">
+            </div>
+        </div>
+        
+        <div id="status" class="waiting">
+            <div class="status-dot pulsing"></div>
+            <span>Initializing Camera...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
